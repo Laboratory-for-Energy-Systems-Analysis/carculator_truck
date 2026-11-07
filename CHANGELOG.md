@@ -4,6 +4,9 @@ Notable user-facing changes to `carculator_truck`.
 
 ## [Unreleased]
 
+- Document optional calendar-year lifecycle schedules and impacts, including
+  annual maintenance for every truck powertrain, traction-battery and fuel-cell
+  events, infrastructure allocation, final disposal and embedded boundaries.
 - Supply HEVs with high-power traction buffers sized from motor and cycle-energy
   requirements, using documented A123 LFP specifications. Couple mass, fuel use,
   regenerative storage, replacement counting and costs; retain documented
