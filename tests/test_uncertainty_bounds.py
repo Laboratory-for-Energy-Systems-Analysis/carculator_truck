@@ -41,6 +41,24 @@ def test_bound_repairs_preserve_all_central_values_and_unaffected_records():
             extended += 1
     assert extended == 55
     restored = deepcopy(historical)
+    # The ten motor-only FCEV proxy records added in 4d28ac6 postdate this
+    # cost repair. Check their exact scope and ratings before reconstructing
+    # the historical source file; retain the original cost-audit hash below.
+    motor_records = {
+        f"motor-proxy-{size}-{year}-rated power": (size, year, rating)
+        for size, rating in (("3.5t", 57), ("7.5t", 129))
+        for year in (2020, 2025, 2030, 2040, 2050)
+    }
+    assert {key for key in restored if key.startswith("motor-proxy-")} == set(
+        motor_records
+    )
+    for key, (size, year, rating) in motor_records.items():
+        record = restored.pop(key)
+        assert record["name"] == "rated power"
+        assert record["powertrain"] == ["FCEV"]
+        assert record["sizes"] == [size] and record["year"] == year
+        assert record["amount"] == record["loc"] == rating
+        assert record["unit"] == "kW" and record["uncertainty_type"] == 1
     assert provenance["changed_record_count"] == len(provenance["records"]) == 21
     for entry in provenance["records"]:
         key = entry["record_id"]
