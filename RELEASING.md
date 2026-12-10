@@ -1,5 +1,13 @@
 # Releasing carculator_truck 0.5.2
 
+> Next-release dependency: utils **>=1.3.8**, including extras and conda.
+> Publish utils 1.3.8 first. Its GitHub release is currently a draft; install
+> matching source checkouts for candidate verification. Existing published
+> vehicle dependencies already accept 1.3.8 after publication, but installed
+> environments need an explicit utils upgrade. The release record below
+> documents the previous coordinated family release.
+
+
 Use Python 3.12 and the matching family release set:
 
 | Package | Release version |
